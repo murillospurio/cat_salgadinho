@@ -783,7 +783,7 @@ async function confirmarComForma(forma) {
 
   // 🔥 RESET TOTAL DO ESTADO
   cancelado = false;
-  pedidoFinalizado = false;
+  pedidoFinalizado = true;
   pagamentoConfirmado = false;
   audioEntregaTocado = false;
 
@@ -946,6 +946,8 @@ async function confirmarComForma(forma) {
 
       ultimoPedido = payload.order_id; 
 
+      pedidoFinalizado = false;
+
   overlayItens.innerHTML = '';
 
   overlayItens.innerHTML = `
@@ -982,6 +984,8 @@ async function confirmarComForma(forma) {
     fecharOverlay();
 
     ultimoPedido = payload.order_id;
+
+    pedidoFinalizado = false;
     
     tela.style.display = "flex";
     document.getElementById("btnCancelar").style.display = "block";
@@ -1191,7 +1195,20 @@ async function aguardarPagamento(orderId){
       }, 3000);
       }
     }catch(e){
+
       console.log("erro ao verificar pagamento...");
+
+      clearInterval(intervalPagamento);
+
+      intervalPagamento = null;
+
+      ultimoPedido = null;
+
+      pedidoFinalizado = true;
+
+      emPagamento = false;
+
+      enviandoPedido = false;
     }
 
   },2000);
